@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Joy 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: #a87c56;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 0.3em;
+      animation: fadeIn 2s ease-in-out;
+      z-index: 1;
+      position: relative;
+    }
+
+    p {
+      font-size: 1.3em;
+      max-width: 700px;
+      margin: 0.5em;
+      line-height: 1.6;
+      animation: fadeIn 3s ease-in-out;
+      z-index: 1;
+      position: relative;
+    }
+
+    .signature {
+      margin-top: 1em;
+      font-style: italic;
+      font-weight: bold;
+      animation: fadeIn 4s ease-in-out;
+      z-index: 1;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sparkles, .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: visible;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sparkle {
+      position: absolute;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: floatRandom 6s linear infinite;
+    }
+
+    @keyframes floatRandom {
+      0% { transform: translate(0px, 0px) scale(0.5); opacity: 1; }
+      50% { transform: translate(var(--x1, 0px), var(--y1, 0px)) scale(1); opacity: 0.8; }
+      100% { transform: translate(var(--x2, 0px), var(--y2, 0px)) scale(0.5); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 105, 180, 0.6);
+      font-size: 20px;
+      animation: floatHeart linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translate(var(--hx0,0px), var(--hy0,0px)) scale(0.8); opacity: 1; }
+      100% { transform: translate(var(--hx1,0px), var(--hy1,-100vh)) scale(1.2); opacity: 0; }
+    }
+
+    button {
+      background-color: #f4c2c2;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1em;
+      color: #a87c56;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      margin-top: 1em;
+      z-index: 1;
+      position: relative;
+    }
+
+    button:hover {
+      background-color: #f9d4d4;
+      transform: scale(1.05);
+    }
+
+    audio {
+      display: none; /* hides default audio player */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sparkles"></div>
+  <div class="hearts"></div>
+
+  <h1>🎂 Happy Birthday Joy! 🎂</h1>
+  <p>
+    Thank you Joy for everything — for being there when I needed it, for making me a happy man, and for being the most entertaining and sweetest person ever.  
+    Please never change. I hope I can make you as happy as you've made me.  
+    <strong>I LOVE YOU LOADS!!</strong>
+  </p>
+  <p class="signature">From your bestie, Kavs 💖</p>
+
+  <!-- Play/Pause Button -->
+  <button onclick="toggleMusic()">Play/Pause Music 🎵</button>
+
+  <!-- Embedded MP3 -->
+  <audio id="bg-music" autoplay loop>
+    <source src="Radiohead - Creep.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Gold sparkles
+    const sparklesContainer = document.querySelector('.sparkles');
+    for (let i = 0; i < 50; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.classList.add('sparkle');
+      sparkle.style.width = `${Math.random() * 6 + 2}px`;
+      sparkle.style.height = sparkle.style.width;
+      const x1 = (Math.random() - 0.5) * 200;
+      const y1 = (Math.random() - 0.5) * 200;
+      const x2 = (Math.random() - 0.5) * 400;
+      const y2 = (Math.random() - 0.5) * 400;
+      sparkle.style.setProperty('--x1', `${x1}px`);
+      sparkle.style.setProperty('--y1', `${y1}px`);
+      sparkle.style.setProperty('--x2', `${x2}px`);
+      sparkle.style.setProperty('--y2', `${y2}px`);
+      sparkle.style.left = `${Math.random() * 100}%`;
+      sparkle.style.top = `${Math.random() * 100}%`;
+      sparkle.style.animationDuration = `${Math.random() * 5 + 4}s`;
+      sparkle.style.animationDelay = `${Math.random() * 5}s`;
+      sparklesContainer.appendChild(sparkle);
+    }
+
+    // Floating hearts
+    const heartsContainer = document.querySelector('.hearts');
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+      const endX = startX + (Math.random() - 0.5) * 200;
+      heart.style.setProperty('--hx0', `${startX}px`);
+      heart.style.setProperty('--hy0', `${startY}px`);
+      heart.style.setProperty('--hx1', `${endX}px`);
+      heart.style.setProperty('--hy1', `${startY - window.innerHeight - 100}px`);
+      heart.style.fontSize = `${Math.random() * 25 + 10}px`;
+      heart.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      heart.style.animationDelay = `${Math.random() * 5}s`;
+      heartsContainer.appendChild(heart);
+    }
+
+    // Play/Pause Music
+    const music = document.getElementById('bg-music');
+    function toggleMusic() {
+      if (music.paused) music.play();
+      else music.pause();
+    }
+  </script>
+
+</body>
+</html>
